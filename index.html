@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Histoire</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .question {
+            background-color: #fff;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result {
+            font-size: 24px;
+            color: #27ae60;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Quiz Histoire</h1>
+    <div id="quiz-container" class="question"></div>
+    <div id="result"></div>
+
+    <script>
+        const quiz = [
+            {
+                question: "Quelle loi rend l’école gratuite, obligatoire et laïque ?",
+                choices: ["Lois Jules Ferry", "Loi Goblet", "Concordat", "Constitution civile du clergé"],
+                answer: 0
+            },
+            {
+                question: "Qu’est-ce qui devient obligatoire avant le mariage religieux en 1884 ?",
+                choices: ["Baptême", "Mariage civil", "Confirmation", "Première communion"],
+                answer: 1
+            },
+            {
+                question: "Quel culte symbolique a été créé lors de la déchristianisation ?",
+                choices: ["Culte de la Raison", "Culte de Napoléon", "Culte de l’Être suprême", "Culte catholique"],
+                answer: 0
+            },
+            {
+                question: "Qui étaient les prêtres « réfractaires » ?",
+                choices: ["Ceux qui acceptaient la Constitution civile du clergé", "Ceux fidèles à Rome et refusant l’État", "Les prêtres protestants", "Les évêques nommés par l’État"],
+                answer: 1
+            },
+            {
+                question: "Quel était le rôle de l’État dans le Concordat de 1801 ?",
+                choices: ["Nommer les évêques et salarier les prêtres", "Interdire le catholicisme", "Fermer les synagogues", "Organiser les cultes musulmans"],
+                answer: 0
+            },
+            {
+                question: "Quelle institution a été créée pour organiser le judaïsme ?",
+                choices: ["Synagogue royale", "Consistoire", "Parlement juif", "Assemblée religieuse"],
+                answer: 1
+            },
+            {
+                question: "Quel événement marque le retour de l’influence catholique après 1815 ?",
+                choices: ["La Révolution française", "La Restauration", "La Loi Goblet", "Le Concordat de 1905"],
+                answer: 1
+            },
+            {
+                question: "Quelle opposition politique se développe face aux catholiques monarchistes ?",
+                choices: ["Républicains laïcs", "Napoléonistes", "Socialistes", "Protestants"],
+                answer: 0
+            },
+            {
+                question: "Quelle loi remplace les enseignants religieux par des laïcs dans les écoles ?",
+                choices: ["Loi Goblet", "Lois Jules Ferry", "Concordat", "Code Napoléon"],
+                answer: 0
+            },
+            {
+                question: "Que devient interdit dans les bâtiments publics avant 1905 ?",
+                choices: ["Les images historiques", "Les signes religieux", "Les tableaux", "Les conférences"],
+                answer: 1
+            },
+            {
+                question: "Quel était le statut officiel de l’État vis-à-vis des cultes avant la loi de 1905 ?",
+                choices: ["Concordataire", "Totalement laïque", "Athée", "Monarchique"],
+                answer: 0
+            },
+            {
+                question: "Quelles propriétés étaient mises à disposition des fidèles ?",
+                choices: ["Les écoles", "Les églises", "Les palais", "Les tribunaux"],
+                answer: 1
+            },
+            {
+                question: "Quelle était la religion officielle de la France avant 1789 ?",
+                choices: ["Catholicisme", "Protestantisme", "Judaïsme", "Islam"],
+                answer: 0
+            },
+            {
+                question: "Qui nomme les évêques sous le Concordat ?",
+                choices: ["Le pape", "L’État", "Le clergé local", "Les fidèles"],
+                answer: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function showQuestion() {
+            const q = quiz[currentQuestion];
+            const container = document.getElementById("quiz-container");
+            container.innerHTML = `<h2>${q.question}</h2>`;
+            q.choices.forEach((choice, i) => {
+                const btn = document.createElement("button");
+                btn.textContent = choice;
+                btn.onclick = () => checkAnswer(i);
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(choice) {
+            if (choice === quiz[currentQuestion].answer) {
+                score++;
+            }
+            currentQuestion++;
+            if (currentQuestion < quiz.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            const container = document.getElementById("quiz-container");
+            container.innerHTML = "";
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = `<h2>Félicitations ! 🎉</h2>
+                                   <p>Vous avez obtenu ${score} / ${quiz.length} points.</p>`;
+        }
+
+        // Démarre le quiz
+        showQuestion();
+    </script>
+</body>
+</html>
